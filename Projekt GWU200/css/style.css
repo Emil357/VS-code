@@ -132,12 +132,12 @@ button:hover {
 }
 
 /* Huvudsektionen: lägger vänstersidan och högersidan bredvid varandra */
-main section {
+.hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 40px; /* Avstånd mellan vänster- och högersidan */
-  padding: 60px 40px;
+  padding: 100px 40px;
 }
 
 /* Ger vänster- och högersidan lika stor andel av bredden (50% var) */
@@ -145,4 +145,15 @@ main section {
 .hero-right {
   flex: 1;
 }
-
+.hero-left h1 {
+  font-size: 60px;
+  margin: 0 0 20px 0;
+}
+.hero-left p {
+  font-size: 15px;
+  margin: 0 0 30px 0;
+}
+.hero-left p.undertitel {
+  font-size: 12px;
+  margin: 0 0 10px 0;
+}
