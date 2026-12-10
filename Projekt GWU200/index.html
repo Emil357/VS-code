@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Sidhuvud med logga till vänster och meny till höger -->
+    <header>
+      <!-- Loggalänk som tar användaren tillbaka till startsidan -->
+      <a href="index.html">
+        <img src="Logga_till_Cadence.webp" alt="Cadence logo" />
+        <p>Cadence</p>
+      </a>
+      <!-- Meny: länk till "Så fungerar det" + knappar som ska öppna popup-fönster senare -->
+      <ul>
+        <li>
+          <a id="how-it-works" href="#"> Så fungerar det </a>
+        </li>
+        <li>
+          <button class="btn-light">Logga in</button>
+        </li>
+        <li>
+          <button class="btn-dark">Registrera dig</button>
+        </li>
+      </ul>
+    </header>
+    <!-- Sidans huvudinnehåll -->
+    <main>
+      <!-- Översta sektionen (hero): delad i vänster- och högersida med Flexbox -->
+      <section>
+        <!-- Vänstersidan: rubrik, beskrivning och knappar -->
+        <div class="hero-left">
+          <p>DINA LOPP, EN SAMLAD BILD</p>
+          <h1>Alla dina lopp. En fantastisk överblick</h1>
+          <p>
+            Ladda upp dina lopp och samla karta, tempo och statistik på ett
+            ställe. Se din utveckling – lopp för lopp.
+          </p>
+          <button class="btn-light">Logga in</button>
+          <button class="btn-dark">Registrera dig</button>
+        </div>
+        <!-- Högersidan: förhandsvisning av hur ett uppladdat lopp ser ut -->
+        <div class="hero-right">
+          <div class="kort">
+            <!-- Topprad -->
+            <div class="kort-topp">
+              <p><strong>DIN LOPPÖVERSIKT</strong></p>
+              <p>Exempel</p>
+            </div>
+
+            <!-- Grå ruta -->
+            <div class="karta">
+              <p>Karta över ditt lopp</p>
+            </div>
+
+            <!-- Statistik -->
+            <div class="statistik">
+              <div>
+                <p>DISTANS</p>
+                <h3>7,5 km</h3>
+              </div>
+              <div>
+                <p>TEMPO</p>
+                <h3>5:20 /km</h3>
+              </div>
+              <div>
+                <p>PULS</p>
+                <h3>155 slag/min</h3>
+              </div>
+            </div>
+          </div>
+          <!-- Förklaringstext under kortet -->
+          <p>Exempel på din överblick när du har laddat upp ett lopp.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

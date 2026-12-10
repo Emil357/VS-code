@@ -1,0 +1,148 @@
+/* Grundinställningar för hela sidan: tar bort standardmarginalen runt body och sätter typsnitt på all text (utom element med eget standardtypsnitt, t.ex. button) */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Header-raden: lägger loggan till vänster och menyn till höger på samma rad */
+header {
+  display: flex;
+  align-items: center; /* Centrerar innehållet vertikalt */
+  justify-content: space-between; /* Skjuter isär vänster- och högerdelen */
+  padding: 10px 20px;
+  border-bottom: 2px solid rgb(205, 205, 205); /* Lägger till en grå linje under headern */
+}
+
+/* Loggalänken (direkta <a>-barnet till header): lägger loggabilden och "Cadence" bredvid varandra */
+header > a {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Avstånd mellan bild och text */
+  text-decoration: none; /* Tar bort understrykning på länken */
+  color: rgb(0, 0, 0);
+  margin-left: 20px;
+}
+
+/* Menylistan till höger: lägger länken och knapparna på en vågrät rad utan listpunkter */
+header ul {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Avstånd mellan menyvalen */
+  list-style-type: none; /* Tar bort prickarna framför <li> */
+  margin: 0;
+  padding: 0;
+}
+
+/* Storlek på loggabilden i headern */
+header img {
+  width: 100px;
+  height: 100px;
+}
+
+/* Textstorlek på varumärkesnamnet "Cadence" i headern */
+header p {
+  font-size: 50px;
+}
+
+/* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
+#how-it-works {
+  font-size: 25px;
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+}
+
+/* Visar understrykning när man håller muspekaren över "Så fungerar det" */
+#how-it-works:hover {
+  text-decoration: underline;
+}
+
+/* Gemensam stil för alla knappar */
+button {
+  font-family: inherit; /* Ärver typsnittet från body istället för webbläsarens standard */
+  padding: 10px 20px;
+  border: 2px solid rgb(0, 0, 0);
+  cursor: pointer; /* Visar hand-pekare när man håller musen över knappen */
+  font-size: 25px;
+  border-radius: 10px; /* Rundade hörn */
+}
+
+/* Specifika färger för "Logga in"-knappen */
+.btn-light {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+}
+
+/* Specifika färger för "Registrera dig"-knappen */
+.btn-dark {
+  background-color: #000000;
+  color: rgb(255, 255, 255);
+  border-color: rgb(255, 128, 43);
+}
+/* Mellanrum mellan knapparna på vänstersidan */
+.hero-left .btn-light {
+  margin-right: 15px;
+}
+
+/* Gör alla knappar lätt genomskinliga när man håller muspekaren över dem */
+button:hover {
+  opacity: 0.6;
+}
+/* Själva rutan */
+.kort {
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Lägger "DIN LOPPÖVERSIKT" och "Exempel" på en rad */
+.kort-topp {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 15px;
+}
+
+/* Den grå kartrutan */
+.karta {
+  background-color: #f0f0f0;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Lägger Distans, Tempo och Puls bredvid varandra */
+.statistik {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Liten text ovanför siffrorna */
+.statistik p {
+  font-size: 12px;
+  color: gray;
+  margin: 0;
+}
+
+/* Siffrorna (7,5 km osv.) */
+.statistik h3 {
+  margin: 5px 0 0 0;
+}
+
+/* Huvudsektionen: lägger vänstersidan och högersidan bredvid varandra */
+main section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px; /* Avstånd mellan vänster- och högersidan */
+  padding: 60px 40px;
+}
+
+/* Ger vänster- och högersidan lika stor andel av bredden (50% var) */
+.hero-left,
+.hero-right {
+  flex: 1;
+}
+
