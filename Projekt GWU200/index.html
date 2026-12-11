@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- Sidhuvud med logga till vänster och meny till höger -->
+    <!-- Sidhuvud med logga och meny -->
     <header>
       <!-- Loggalänk som tar användaren tillbaka till startsidan -->
       <a href="index.html">
@@ -19,17 +19,15 @@
         <li>
           <a id="how-it-works" href="#"> Så fungerar det </a>
         </li>
-        <li>
+        <li class="header-buttons">
           <button class="btn-light">Logga in</button>
-        </li>
-        <li>
           <button class="btn-dark">Registrera dig</button>
         </li>
       </ul>
     </header>
     <!-- Sidans huvudinnehåll -->
     <main>
-      <!-- Översta sektionen (hero): delad i vänster- och högersida med Flexbox -->
+      <!-- Översta sektionen (hero): innehåller textdel och förhandsvisningskort -->
       <section class="hero">
         <!-- Vänstersidan: rubrik, beskrivning och knappar -->
         <div class="hero-left">
@@ -39,8 +37,10 @@
             Ladda upp dina lopp och samla karta, tempo och statistik på ett
             ställe. Se din utveckling – lopp för lopp.
           </p>
-          <button class="btn-light">Logga in</button>
-          <button class="btn-dark">Registrera dig</button>
+          <div class="hero-buttons">
+            <button class="btn-light">Logga in</button>
+            <button class="btn-dark">Registrera dig</button>
+          </div>
         </div>
         <!-- Högersidan: förhandsvisning av hur ett uppladdat lopp ser ut -->
         <div class="hero-right">
@@ -50,7 +50,7 @@
               <p>DIN LOPPÖVERSIKT</p>
             </div>
 
-            <!-- Grå ruta -->
+            <!-- Kartbild över loppet -->
             <div class="karta">
               <img
                 src="strava_long_run_06-12-26.png"
@@ -76,6 +76,7 @@
           </div>
         </div>
       </section>
+      <!-- Sektion som förklarar hur tjänsten fungerar i tre steg -->
       <section class="how-it-works">
         <div>
           <p class="steg-nummer">01</p>

@@ -1,56 +1,66 @@
+* {
+  box-sizing: border-box; /* Gör att padding och border räknas in i elementets totala bredd och höjd */
+}
 /* Grundinställningar för hela sidan: tar bort standardmarginalen runt body och sätter typsnitt på all text (utom element med eget standardtypsnitt, t.ex. button) */
 body {
   margin: 0;
-  padding: 0;
   font-family: Arial, sans-serif;
 }
 
-/* Header-raden: lägger loggan till vänster och menyn till höger på samma rad */
+/* Header (mobil först): staplar loggan ovanför menyn i en kolumn */
 header {
   display: flex;
-  align-items: center; /* Centrerar innehållet vertikalt */
-  justify-content: space-between; /* Skjuter isär vänster- och högerdelen */
-  padding: 15px 20px;
-  border-bottom: 2px solid rgb(205, 205, 205); /* Lägger till en grå linje under headern */
-  flex-wrap: wrap; /* Gör att innehållet kan hamna under varandra på små skärmar */
+  flex-direction: column; /* Lägger loggan och menyn ovanpå varandra */
+  align-items: center; /* Centrerar innehållet horisontellt (eftersom riktningen är column) */
+  gap: 0.75rem; /* Avstånd mellan loggan och menyn */
+  padding: 0.75rem 1rem; /* Luft runt innehållet i headern */
+  border-bottom: 2px solid rgb(205, 205, 205); /* Grå avskiljarlinje under headern */
 }
 
 /* Loggalänken (direkta <a>-barnet till header): lägger loggabilden och "Cadence" bredvid varandra */
 header > a {
   display: flex;
   align-items: center;
-  gap: 12px; /* Avstånd mellan bild och text */
+  gap: 0.6rem; /* Avstånd mellan bild och text */
   text-decoration: none; /* Tar bort understrykning på länken */
   color: rgb(0, 0, 0);
-  margin-left: 20px;
 }
 
-/* Menylistan till höger: lägger länken och knapparna på en vågrät rad utan listpunkter */
+/* Menylistan: lägger länken och knapparna på en vågrät, centrerad rad utan listpunkter */
 header ul {
   display: flex;
   align-items: center;
-  gap: 20px; /* Avstånd mellan menyvalen */
+  justify-content: center; /* Centrerar menyvalen vågrätt */
+  flex-wrap: wrap; /* Låter menyvalen brytas till en ny rad om mobilen är extra smal */
+  gap: 0.75rem; /* Avstånd mellan menyvalen */
   list-style-type: none; /* Tar bort prickarna framför <li> */
   margin: 0;
   padding: 0;
 }
+/* Knapp-paketet i headern: håller ihop "Logga in" och "Registrera dig" så de flyttar ner tillsammans om skärmen blir smal */
+.header-buttons {
+  display: flex;
+  justify-content: center; /* Centrerar knapparna vågrätt om de hamnar på egen rad */
+  flex-wrap: wrap; /* Låter knapparna staplas centrerat på jättesmala skärmar */
+  gap: 0.75rem; /* Avstånd mellan knapparna */
+}
 
-/* Storlek på loggabilden i headern */
+/* Storlek på loggabilden i headern (mobil som grund) */
 header img {
-  width: 100px;
-  height: 100px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%; /* Gör bilden rund */
 }
 
-/* Textstorlek på varumärkesnamnet "Cadence" i headern */
+/* Textstorlek på varumärkesnamnet "Cadence" i headern (mobil som grund) */
 header p {
-  font-size: 80px;
-  margin: 0; /* Tar bort standardmarginalen som webbläsaren lägger till */
-  }
+  font-size: 1.25rem;
+  margin: 0; /* Tar bort webbläsarens standardmarginal på <p> */
+}
 
 /* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
 #how-it-works {
-  font-size: 25px;
+  font-size: 0.9rem;
   text-decoration: none;
   color: rgb(0, 0, 0);
 }
@@ -60,32 +70,35 @@ header p {
   text-decoration: underline;
 }
 
-/* Gemensam stil för alla knappar */
+/* Gemensam grundstil för alla knappar (mobil som utgångsläge) */
 button {
   font-family: inherit; /* Ärver typsnittet från body istället för webbläsarens standard */
-  padding: 10px 20px;
+  padding: 0.5rem 0.9rem;
   border: 2px solid rgb(0, 0, 0);
   cursor: pointer; /* Visar hand-pekare när man håller musen över knappen */
-  font-size: 25px;
-  border-radius: 10px; /* Rundade hörn */
+  font-size: 0.9rem;
+  border-radius: 8px; /* Rundade hörn */
 }
 
 /* Specifika färger för "Logga in"-knappen */
 .btn-light {
-  background-color: #ffffff;
+  background-color: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
 }
 
-
 /* Specifika färger för "Registrera dig"-knappen */
 .btn-dark {
-  background-color: #000000;
+  background-color: rgb(0, 0, 0);
   color: rgb(255, 255, 255);
   border-color: rgb(255, 128, 43);
 }
-/* Mellanrum mellan knapparna på vänstersidan */
-.hero-left .btn-light {
-  margin-right: 15px;
+
+/* Knapparna i hero-sektionen: centrerade på mobil med jämnt avstånd även om de staplas */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Gör alla knappar lätt genomskinliga när man håller muspekaren över dem */
@@ -94,96 +107,129 @@ button:hover {
 }
 /* Själva rutan */
 .kort {
-  border: 2px solid #d4d4d4;
+  border: 2px solid rgb(212, 212, 212);
   border-radius: 10px;
-  padding: 20px;
+  padding: 1rem;
 }
 
-/* Lägger "DIN LOPPÖVERSIKT" och "Exempel" på en rad */
+/* Toppraden i kortet med rubriken "DIN LOPPÖVERSIKT" och en grå avskiljarlinje under */
 .kort-topp {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #eeeeee;
-  margin-bottom: 15px;
-  font-size: 15px;
+  border-bottom: 2px solid rgb(238, 238, 238);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
   font-weight: bold;
+  overflow-wrap: break-word; /* Bryter långa ord om skärmen skulle bli extremt smal */
 }
 
-/* Den grå kartrutan */
+/* Kartrutan: minst en kvadrat (1:1) som krymper proportionerligt på små skärmar, med maxhöjd på stora skärmar */
 .karta {
-  background-color: #f0f0f0;
-  height: 550px;
-  margin-bottom: 15px;
+  background-color: rgb(240, 240, 240);
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Håller proportionerna 1:1 när bredden blir mindre än max-height */
+  max-height: 34rem; /* Begränsar höjden på stora skärmar (ca 544px) */
+  overflow: hidden; /* Klipper bort bildens vassa hörn så de följer border-radius */
+  border-radius: 6px; /* Rundar hörnen på kartrutan */
+  margin-bottom: 1rem; /* Luft under kartan */
 }
+
+/* Själva kartbilden inuti .karta */
 .karta img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Gör att bilden behåller proportionerna och inte sträcks ut */
-  display: block; /* Tar bort extra utrymme under bilden */
+  object-fit: cover; /* Fyller hela rutan utan att bilden sträcks ut eller trycks ihop */
+  display: block; /* Tar bort extra luft under bilden */
 }
 
-/* Lägger Distans, Tempo och Puls bredvid varandra */
+/* Lägger Distans, Tempo och Puls bredvid varandra (och låter dem brytas på mycket smala skärmar) */
 .statistik {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap; /* Låter värdena hoppa ner på en ny rad så inget sticker ut ur kortet */
+  gap: 0.75rem; /* Avstånd mellan de tre rutorna */
 }
 
 /* Liten text ovanför siffrorna */
 .statistik p {
-  font-size: 12px;
-  color: gray;
+  font-size: 0.75rem;
+  color: rgb(128, 128, 128);
   margin: 0;
 }
 
 /* Siffrorna (7,5 km osv.) */
-.statistik .varde{
-  margin: 5px 0 0 0;
+.statistik .varde {
+  margin: 0.3rem 0 0 0;
   font-weight: bold;
-  font-size: 18px;
+  font-size: 1.1rem;
   color: rgb(0, 0, 0);
 }
 
-/* Huvudsektionen: lägger vänstersidan och högersidan bredvid varandra */
+/* Hero-sektionen (mobil först): staplar textdelen ovanför kartkortet */
 .hero {
   display: flex;
-  align-items: flex-start; /* Justerar innehållet i vänster- och högersidan till toppen */
-  gap: clamp(30px, 6vw, 200px); /* Avstånd mellan vänster- och högersidan */
-  padding: 80px;
-  flex-wrap: wrap; /* Gör att vänster- och högersidan kan hamna under varandra på små skärmar */
+  flex-direction: column; /* Lägger texten överst och kortet under på mobil */
+  gap: 2rem; /* Avstånd mellan textdelen och kortet */
+  padding: 2rem 1rem; /* Luft runt innehållet i hero-sektionen */
 }
 
-/* Ger vänster- och högersidan lika stor andel av bredden (50% var) */
+/* Båda delarna i hero tar full bredd på mobil */
 .hero-left,
 .hero-right {
-  flex: 1;
+  width: 100%;
 }
+
+/* Centrerar rubrik, brödtext och knappar på mobil */
+.hero-left {
+  text-align: center;
+}
+
+/* Huvudrubriken i hero-sektionen (mobil som grund) */
 .hero-left h1 {
-  font-size: clamp(30px, 6vw, 130px); /* Gör rubriken responsiv: min 30px, max 130px, annars 6% av viewport-bredden */
-  margin: 0 0 20px 0;
-  max-width: 950px; /* Begränsar textbredden för bättre läsbarhet */
+  font-size: clamp(1.5rem, 12vw, 4rem); /* Flytande storlek (12% av skärmbredden), minst 1.5rem och max 4rem */
+  line-height: 1.1; /* Tajtare radavstånd för stora rubriker */
+  margin: 0 0 1rem 0;
 }
+
+/* Brödtexten under huvudrubriken (mobil som grund) */
 .hero-left p {
-  font-size: 30px;
-  margin: 0 0 30px 0;
-  max-width: 950px; /* Begränsar textbredden för bättre läsbarhet */
+  font-size: 1rem;
+  line-height: 1.5; /* Luftigare radavstånd för lättläst brödtext */
+  margin: 0 0 1rem 0;
 }
+
+/* Liten överrubrik ovanför <h1> ("DINA LOPP, EN SAMLAD BILD") */
 .hero-left p.undertitel {
-  font-size: 20px;
-  margin: 0 0 10px 0;
+  font-size: 0.8rem;
+  margin: 0 0 0.5rem 0;
 }
-.how-it-works{
+
+/* "Så fungerar det"-sektionen (mobil först): staplar de tre stegen i en kolumn under en grå linje */
+.how-it-works {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-around;
-  gap: 40px;
-  font-size: 16px;
-  color: rgb(0, 0, 0);
-  border-top: 2px solid rgb(205, 205, 205);
-  padding: 50px 0;
-  margin: 0 80px;
+  flex-direction: column;
+  gap: 2rem;
+  border-top: 2px solid rgb(205, 205, 205); /* Grå avskiljarlinje ovanför stegen */
+  padding: 2rem 0;
+  margin: 0 1rem; /* Samma 1rem sidomarginal som .hero så linjen linjerar */
 }
-.steg-nummer {
-  font-size: 18px;
+
+/* Stegnumren (01, 02, 03) */
+.how-it-works .steg-nummer {
+  font-size: 0.9rem;
   font-weight: bold;
   color: rgb(129, 129, 129);
+  margin: 0 0 0.25rem 0;
+}
+
+/* Rubrikerna för varje steg */
+.how-it-works h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem 0;
+}
+
+/* Beskrivningstexten under varje stegrubrik */
+.how-it-works p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgb(85, 85, 85);
+  margin: 0;
 }
