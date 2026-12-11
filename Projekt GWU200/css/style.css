@@ -12,6 +12,7 @@ header {
   justify-content: space-between; /* Skjuter isär vänster- och högerdelen */
   padding: 15px 20px;
   border-bottom: 2px solid rgb(205, 205, 205); /* Lägger till en grå linje under headern */
+  flex-wrap: wrap; /* Gör att innehållet kan hamna under varandra på små skärmar */
 }
 
 /* Loggalänken (direkta <a>-barnet till header): lägger loggabilden och "Cadence" bredvid varandra */
@@ -45,7 +46,7 @@ header img {
 header p {
   font-size: 80px;
   margin: 0; /* Tar bort standardmarginalen som webbläsaren lägger till */
-}
+  }
 
 /* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
 #how-it-works {
@@ -104,6 +105,8 @@ button:hover {
   justify-content: space-between;
   border-bottom: 1px solid #eeeeee;
   margin-bottom: 15px;
+  font-size: 15px;
+  font-weight: bold;
 }
 
 /* Den grå kartrutan */
@@ -144,8 +147,9 @@ button:hover {
 .hero {
   display: flex;
   align-items: flex-start; /* Justerar innehållet i vänster- och högersidan till toppen */
-  gap: 200px; /* Avstånd mellan vänster- och högersidan */
+  gap: clamp(30px, 6vw, 200px); /* Avstånd mellan vänster- och högersidan */
   padding: 80px;
+  flex-wrap: wrap; /* Gör att vänster- och högersidan kan hamna under varandra på små skärmar */
 }
 
 /* Ger vänster- och högersidan lika stor andel av bredden (50% var) */
@@ -154,7 +158,7 @@ button:hover {
   flex: 1;
 }
 .hero-left h1 {
-  font-size: 130px;
+  font-size: clamp(30px, 6vw, 130px); /* Gör rubriken responsiv: min 30px, max 130px, annars 6% av viewport-bredden */
   margin: 0 0 20px 0;
   max-width: 950px; /* Begränsar textbredden för bättre läsbarhet */
 }
