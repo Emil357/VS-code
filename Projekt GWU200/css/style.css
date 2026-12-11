@@ -151,9 +151,10 @@ button:hover {
 /* Lägger Distans, Tempo och Puls bredvid varandra (och låter dem brytas på mycket smala skärmar) */
 .statistik {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   flex-wrap: wrap; /* Låter värdena hoppa ner på en ny rad så inget sticker ut ur kortet */
   gap: 0.75rem; /* Avstånd mellan de tre rutorna */
+  text-align: center; /* Centrerar rubrik och siffra rakt över varandra i varje ruta */
 }
 
 /* Liten text ovanför siffrorna */
