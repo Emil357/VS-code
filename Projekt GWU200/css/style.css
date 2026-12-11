@@ -359,8 +359,12 @@ button:hover {
 
   /* Stegen längst ner: matchar .hero:s 4rem sidopadding så avskiljarlinjen linjerar */
   .how-it-works {
+    justify-content: center;
     margin: 0 4rem;
-    gap: 3rem;
+    gap: clamp(2rem, 16vw, 50rem);
+  }
+  .how-it-works div {
+    flex: initial;
   }
 
   /* Kartrutan på dator: byter från kvadrat (1:1) till liggande rektangel och max 48% av skärmhöjden så stegen syns utan scroll */
@@ -426,7 +430,6 @@ button:hover {
   .how-it-works {
     margin: 0 6rem;
     padding: 4rem 0;
-    gap: 4rem;
   }
 
   /* Större stegnummer (01, 02, 03) */
