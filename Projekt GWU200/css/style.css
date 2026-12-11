@@ -289,3 +289,157 @@ button:hover {
     flex: 1;
   }
 }
+/* ================= DATOR & MONITOR (från 1024px och uppåt) ================= */
+@media (min-width: 1024px) {
+  /* Centrerar huvudinnehållet om man lägger till en max-width på main */
+  main {
+    margin: 0 auto;
+    max-width: 200rem;
+  }
+
+  /* Mer sidoluft i headern på dator */
+  header {
+    padding: 1.25rem 4rem;
+  }
+
+  /* Större logga på dator */
+  header img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  /* Större varumärkesnamn på dator */
+  header p {
+    font-size: 2.5rem;
+  }
+
+  /* Hero: lägger textdelen till vänster och kartkortet till höger, centrerade i y-led */
+  .hero {
+    flex-direction: row;
+    align-items: center; /* Centrerar vänster- och högersidan vertikalt (i y-led) */
+    gap: 3rem;
+    padding: 4rem;
+  }
+
+  /* Vänstersidan i hero: tar 1 andel av bredden och vänsterjusterar texten igen */
+  .hero-left {
+    flex: 1;
+    width: auto;
+    text-align: left;
+  }
+
+  /* Högersidan (kartkortet): får något större andel av bredden än textsidan (1,4 mot 1) */
+  .hero-right {
+    flex: 1.4;
+    width: auto;
+  }
+
+  /* Vänsterjusterar knapparna i hero så de linjerar med rubriken */
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+
+  /* Rubriken i hero: växer flytande mellan 2.8rem och 4.5rem med lagom radbredd */
+  .hero-left h1 {
+    font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+    max-width: 32rem;
+  }
+
+  /* Brödtexten i hero: något större text och begränsad radlängd för lätt läsning */
+  .hero-left p {
+    font-size: 1.15rem;
+    max-width: 30rem;
+  }
+
+  /* Överrubriken ovanför <h1> */
+  .hero-left p.undertitel {
+    font-size: 0.9rem;
+  }
+
+  /* Stegen längst ner: matchar .hero:s 4rem sidopadding så avskiljarlinjen linjerar */
+  .how-it-works {
+    margin: 0 4rem;
+    gap: 3rem;
+  }
+
+  /* Kartrutan på dator: byter från kvadrat (1:1) till liggande rektangel och max 48% av skärmhöjden så stegen syns utan scroll */
+  .karta {
+    aspect-ratio: 16 / 10;
+    max-height: 48vh;
+  }
+}
+
+/* ================= STOR MONITOR (från 1600px och uppåt) ================= */
+@media (min-width: 1600px) {
+  /* Större text på menylänken och alla knappar på riktigt stora skärmar */
+  #how-it-works,
+  button {
+    font-size: 1.25rem;
+  }
+
+  /* Luftigare knappar på stora skärmar */
+  button {
+    padding: 0.8rem 1.6rem;
+  }
+
+  /* Mer utrymme runt hero-sektionen på stora skärmar */
+  .hero {
+    padding: 5rem 6rem;
+  }
+
+  /* Större flytande huvudrubrik utan maxbredd på stora skärmar */
+  .hero-left h1 {
+    font-size: clamp(4rem, 5vw, 8rem);
+    max-width: none;
+  }
+
+  /* Större brödtext med extra luft ner mot knapparna */
+  .hero-left p {
+    font-size: 1.5rem;
+    max-width: 40rem;
+    margin: 0 0 2.5rem 0;
+  }
+
+  /* Större överrubrik med lite mer luft ner mot <h1> */
+  .hero-left p.undertitel {
+    font-size: 1.1rem;
+    margin: 0 0 1rem 0;
+  }
+
+  /* Större rubrik i förhandsvisningskortet */
+  .kort-topp {
+    font-size: 1.1rem;
+  }
+
+  /* Större etiketter (DISTANS, TEMPO, PULS) i statistiken */
+  .statistik p {
+    font-size: 0.9rem;
+  }
+
+  /* Större siffror (7,5 km osv.) i statistiken */
+  .statistik .varde {
+    font-size: 1.4rem;
+  }
+
+  /* Stegen längst ner: matchar .hero:s 6rem sidopadding och ger mer luft mellan stegen */
+  .how-it-works {
+    margin: 0 6rem;
+    padding: 4rem 0;
+    gap: 4rem;
+  }
+
+  /* Större stegnummer (01, 02, 03) */
+  .how-it-works .steg-nummer {
+    font-size: 1.1rem;
+  }
+
+  /* Större stegrubriker */
+  .how-it-works h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Större beskrivningstext under varje steg */
+  .how-it-works p {
+    font-size: 1.2rem;
+  }
+}
