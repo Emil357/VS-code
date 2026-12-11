@@ -7,8 +7,16 @@ body {
   font-family: Arial, sans-serif;
 }
 
-/* Header (mobil först): staplar loggan ovanför menyn i en kolumn */
+/* Header (mobil först): följer med vid scroll och staplar loggan ovanför menyn i en kolumn */
 header {
+  position: sticky; /* Gör att headern följer med längst upp när man skrollar */
+  top: 0; /* Klistrar fast headern 0px från fönstrets överkant */
+  z-index: 100; /* Lägger headern ovanför vanligt innehåll (lager 0), men under framtida popups */
+  background-color: rgb(
+    255,
+    255,
+    255
+  ); /* Vit bakgrund så att sidans innehåll inte lyser igenom bakom */
   display: flex;
   flex-direction: column; /* Lägger loggan och menyn ovanpå varandra */
   align-items: center; /* Centrerar innehållet horisontellt (eftersom riktningen är column) */
@@ -184,7 +192,11 @@ button:hover {
 
 /* Huvudrubriken i hero-sektionen (mobil som grund) */
 .hero-left h1 {
-  font-size: clamp(1.5rem, 12vw, 4rem); /* Flytande storlek (12% av skärmbredden), minst 1.5rem och max 4rem */
+  font-size: clamp(
+    1.5rem,
+    12vw,
+    4rem
+  ); /* Flytande storlek (12% av skärmbredden), minst 1.5rem och max 4rem */
   line-height: 1.1; /* Tajtare radavstånd för stora rubriker */
   margin: 0 0 1rem 0;
 }
@@ -232,4 +244,48 @@ button:hover {
   line-height: 1.5;
   color: rgb(85, 85, 85);
   margin: 0;
+}
+/* ================= SURFPLATTA (från 768px och uppåt) ================= */
+@media (min-width: 768px) {
+  /* Header: byter från kolumn till vågrät rad med logga till vänster och meny till höger */
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+  }
+
+  /* Något större logga på surfplatta */
+  header img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  /* Något större varumärkesnamn på surfplatta */
+  header p {
+    font-size: 1.75rem;
+  }
+
+  /* Ökar textstorleken på "Så fungerar det"-länken och alla knappar */
+  #how-it-works,
+  button {
+    font-size: 1rem;
+  }
+
+  /* Mer luft runt hero-sektionen på surfplatta */
+  .hero {
+    padding: 2rem;
+  }
+
+  /* Stegen (01, 02, 03): lägger dem bredvid varandra på en vågrät rad */
+  .how-it-works {
+    flex-direction: row;
+    gap: 2rem;
+    padding: 3rem 0;
+    margin: 0 2rem; /* Matchar .hero:s 2rem sidopadding så avskiljarlinjen linjerar */
+  }
+
+  /* Ger varje steg exakt lika stor andel (1/3) av bredden */
+  .how-it-works div {
+    flex: 1;
+  }
 }
