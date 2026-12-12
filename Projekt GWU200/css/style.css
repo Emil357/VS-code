@@ -65,7 +65,7 @@ header p {
   margin: 0; /* Tar bort webbläsarens standardmarginal på <p> */
   transform: skewX(-18deg);
   font-weight: bold;
-  letter-spacing: -0.09rem;
+  letter-spacing: -0.03em;
 }
 
 /* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
