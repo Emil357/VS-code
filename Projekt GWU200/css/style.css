@@ -64,6 +64,9 @@ header img {
 header p {
   font-size: 1.25rem;
   margin: 0; /* Tar bort webbläsarens standardmarginal på <p> */
+  transform: skewX(-18deg);
+  font-weight: bold;
+  letter-spacing: -0.09rem;
 }
 
 /* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
@@ -86,6 +89,10 @@ button {
   cursor: pointer; /* Visar hand-pekare när man håller musen över knappen */
   font-size: 0.9rem;
   border-radius: 8px; /* Rundade hörn */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 /* Specifika färger för "Logga in"-knappen */
@@ -111,13 +118,15 @@ button {
 
 /* Gör alla knappar lätt genomskinliga när man håller muspekaren över dem */
 button:hover {
-  opacity: 0.6;
+  transform: translateY(-2px);
+  box-shadow: 3px 6px 20px rgba(0, 0, 0, 0.15);
 }
 /* Själva rutan */
 .kort {
   border: 2px solid rgb(212, 212, 212);
   border-radius: 10px;
   padding: 1rem;
+  box-shadow: 20px 20px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* Toppraden i kortet med rubriken "DIN LOPPÖVERSIKT" och en grå avskiljarlinje under */
@@ -229,7 +238,7 @@ button:hover {
 .how-it-works .steg-nummer {
   font-size: 0.9rem;
   font-weight: bold;
-  color: rgb(129, 129, 129);
+  color: rgb(151, 151, 151);
   margin: 0 0 0.25rem 0;
 }
 
@@ -311,7 +320,7 @@ button:hover {
 
   /* Större varumärkesnamn på dator */
   header p {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 
   /* Hero: lägger textdelen till vänster och kartkortet till höger, centrerade i y-led */
@@ -385,6 +394,13 @@ button:hover {
   /* Luftigare knappar på stora skärmar */
   button {
     padding: 0.8rem 1.6rem;
+  }
+  header ul {
+    gap: 2.5rem;
+  }
+  .header-buttons,
+  .hero-buttons {
+    gap: 2.5rem;
   }
 
   /* Mer utrymme runt hero-sektionen på stora skärmar */
