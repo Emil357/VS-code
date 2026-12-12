@@ -10,14 +10,14 @@
     <!-- Sidhuvud med logga och meny -->
     <header>
       <!-- Loggalänk som tar användaren tillbaka till startsidan -->
-      <a href="index.html">
+      <a class="logo" href="index.html">
         <img src="Logga_till_Cadence.webp" alt="Cadence logo" />
         <p>Cadence</p>
       </a>
       <!-- Meny: länk till "Så fungerar det" + knappar som ska öppna popup-fönster senare -->
-      <ul>
+      <ul class="nav-menu">
         <li>
-          <a id="how-it-works" href="#"> Så fungerar det </a>
+          <a class="nav-link" href="#"> Så fungerar det </a>
         </li>
         <li class="header-buttons">
           <button class="btn-light">Logga in</button>
@@ -30,8 +30,8 @@
       <!-- Översta sektionen (hero): innehåller textdel och förhandsvisningskort -->
       <section class="hero">
         <!-- Vänstersidan: rubrik, beskrivning och knappar -->
-        <div class="hero-left">
-          <p class="undertitel">DINA LOPP, EN SAMLAD BILD</p>
+        <div class="hero-text">
+          <p class="hero-subtitle">DINA LOPP, EN SAMLAD BILD</p>
           <h1>Alla dina lopp. En fantastisk överblick</h1>
           <p>
             Ladda upp dina lopp och samla karta, tempo och statistik på ett
@@ -43,15 +43,15 @@
           </div>
         </div>
         <!-- Högersidan: förhandsvisning av hur ett uppladdat lopp ser ut -->
-        <div class="hero-right">
-          <div class="kort">
+        <div class="hero-preview">
+          <div class="preview-card">
             <!-- Topprad -->
-            <div class="kort-topp">
+            <div class="preview-card-header">
               <p>DIN LOPPÖVERSIKT</p>
             </div>
 
             <!-- Kartbild över loppet -->
-            <div class="karta">
+            <div class="preview-map">
               <img
                 src="strava_long_run_06-12-26.png"
                 alt="Karta över ditt lopp"
@@ -59,18 +59,18 @@
             </div>
 
             <!-- Statistik -->
-            <div class="statistik">
+            <div class="preview-stats">
               <div>
                 <p>DISTANS</p>
-                <p class="varde">7,5 km</p>
+                <p class="stat-value">7,5 km</p>
               </div>
               <div>
                 <p>TEMPO</p>
-                <p class="varde">5:20 /km</p>
+                <p class="stat-value">5:20 /km</p>
               </div>
               <div>
                 <p>PULS</p>
-                <p class="varde">155 slag/min</p>
+                <p class="stat-value">155 slag/min</p>
               </div>
             </div>
           </div>
@@ -78,18 +78,18 @@
       </section>
       <!-- Sektion som förklarar hur tjänsten fungerar i tre steg -->
       <section class="how-it-works">
-        <div>
-          <p class="steg-nummer">01</p>
+        <div class="step-item">
+          <p class="step-number">01</p>
           <h2>Skapa ditt konto</h2>
           <p>Registrera dig eller logga in för att komma igång</p>
         </div>
         <div>
-          <p class="steg-nummer">02</p>
+          <p class="step-number">02</p>
           <h2>Ladda upp dina lopp</h2>
           <p>Samla dina aktiviteter på ett och samma ställe</p>
         </div>
         <div>
-          <p class="steg-nummer">03</p>
+          <p class="step-number">03</p>
           <h2>Få hela bilden</h2>
           <p>Utforska dina lopp och följ din utveckling över tid</p>
         </div>

@@ -25,8 +25,7 @@ header {
   border-bottom: 2px solid rgb(205, 205, 205); /* Grå avskiljarlinje under headern */
 }
 
-/* Loggalänken (direkta <a>-barnet till header): lägger loggabilden och "Cadence" bredvid varandra */
-header > a {
+.logo {
   display: flex;
   align-items: center;
   gap: 0.6rem; /* Avstånd mellan bild och text */
@@ -35,7 +34,7 @@ header > a {
 }
 
 /* Menylistan: lägger länken och knapparna på en vågrät, centrerad rad utan listpunkter */
-header ul {
+.nav-menu {
   display: flex;
   align-items: center;
   justify-content: center; /* Centrerar menyvalen vågrätt */
@@ -70,14 +69,14 @@ header p {
 }
 
 /* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
-#how-it-works {
+.nav-link {
   font-size: 0.9rem;
   text-decoration: none;
   color: rgb(0, 0, 0);
 }
 
 /* Visar understrykning när man håller muspekaren över "Så fungerar det" */
-#how-it-works:hover {
+.nav-link:hover {
   text-decoration: underline;
 }
 
@@ -122,7 +121,7 @@ button:hover {
   box-shadow: 3px 6px 20px rgba(0, 0, 0, 0.15);
 }
 /* Själva rutan */
-.kort {
+.preview-card {
   border: 2px solid rgb(212, 212, 212);
   border-radius: 10px;
   padding: 1rem;
@@ -130,7 +129,7 @@ button:hover {
 }
 
 /* Toppraden i kortet med rubriken "DIN LOPPÖVERSIKT" och en grå avskiljarlinje under */
-.kort-topp {
+.preview-card-header {
   border-bottom: 2px solid rgb(238, 238, 238);
   margin-bottom: 1rem;
   font-size: 0.9rem;
@@ -139,7 +138,7 @@ button:hover {
 }
 
 /* Kartrutan: minst en kvadrat (1:1) som krymper proportionerligt på små skärmar, med maxhöjd på stora skärmar */
-.karta {
+.preview-map {
   background-color: rgb(240, 240, 240);
   width: 100%;
   aspect-ratio: 1 / 1; /* Håller proportionerna 1:1 när bredden blir mindre än max-height */
@@ -149,8 +148,8 @@ button:hover {
   margin-bottom: 1rem; /* Luft under kartan */
 }
 
-/* Själva kartbilden inuti .karta */
-.karta img {
+/* Själva kartbilden inuti .preview-map */
+.preview-map img {
   width: 100%;
   height: 100%;
   object-fit: cover; /* Fyller hela rutan utan att bilden sträcks ut eller trycks ihop */
@@ -158,7 +157,7 @@ button:hover {
 }
 
 /* Lägger Distans, Tempo och Puls bredvid varandra (och låter dem brytas på mycket smala skärmar) */
-.statistik {
+.preview-stats {
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap; /* Låter värdena hoppa ner på en ny rad så inget sticker ut ur kortet */
@@ -167,14 +166,14 @@ button:hover {
 }
 
 /* Liten text ovanför siffrorna */
-.statistik p {
+.preview-stats p {
   font-size: 0.75rem;
   color: rgb(128, 128, 128);
   margin: 0;
 }
 
 /* Siffrorna (7,5 km osv.) */
-.statistik .varde {
+.preview-stats .stat-value {
   margin: 0.3rem 0 0 0;
   font-weight: bold;
   font-size: 1.1rem;
@@ -190,18 +189,18 @@ button:hover {
 }
 
 /* Båda delarna i hero tar full bredd på mobil */
-.hero-left,
-.hero-right {
+.hero-text,
+.hero-preview {
   width: 100%;
 }
 
 /* Centrerar rubrik, brödtext och knappar på mobil */
-.hero-left {
+.hero-text {
   text-align: center;
 }
 
 /* Huvudrubriken i hero-sektionen (mobil som grund) */
-.hero-left h1 {
+.hero-text h1 {
   font-size: clamp(
     1.5rem,
     12vw,
@@ -212,14 +211,14 @@ button:hover {
 }
 
 /* Brödtexten under huvudrubriken (mobil som grund) */
-.hero-left p {
+.hero-text p {
   font-size: 1rem;
   line-height: 1.5; /* Luftigare radavstånd för lättläst brödtext */
   margin: 0 0 1rem 0;
 }
 
 /* Liten överrubrik ovanför <h1> ("DINA LOPP, EN SAMLAD BILD") */
-.hero-left p.undertitel {
+.hero-text .hero-subtitle {
   font-size: 0.8rem;
   margin: 0 0 0.5rem 0;
 }
@@ -235,7 +234,7 @@ button:hover {
 }
 
 /* Stegnumren (01, 02, 03) */
-.how-it-works .steg-nummer {
+.how-it-works .step-number {
   font-size: 0.9rem;
   font-weight: bold;
   color: rgb(151, 151, 151);
@@ -276,7 +275,7 @@ button:hover {
   }
 
   /* Ökar textstorleken på "Så fungerar det"-länken och alla knappar */
-  #how-it-works,
+  .nav-link,
   button {
     font-size: 1rem;
   }
@@ -295,7 +294,7 @@ button:hover {
   }
 
   /* Ger varje steg exakt lika stor andel (1/3) av bredden */
-  .how-it-works div {
+  .step-item {
     flex: 1;
   }
 }
@@ -332,14 +331,14 @@ button:hover {
   }
 
   /* Vänstersidan i hero: tar 1 andel av bredden och vänsterjusterar texten igen */
-  .hero-left {
+  .hero-text {
     flex: 1;
     width: auto;
     text-align: left;
   }
 
   /* Högersidan (kartkortet): får något större andel av bredden än textsidan (1,4 mot 1) */
-  .hero-right {
+  .hero-preview {
     flex: 1.4;
     width: auto;
   }
@@ -350,19 +349,19 @@ button:hover {
   }
 
   /* Rubriken i hero: växer flytande mellan 2.8rem och 4.5rem med lagom radbredd */
-  .hero-left h1 {
+  .hero-text h1 {
     font-size: clamp(2.8rem, 4.5vw, 4.5rem);
     max-width: 32rem;
   }
 
   /* Brödtexten i hero: något större text och begränsad radlängd för lätt läsning */
-  .hero-left p {
+  .hero-text p {
     font-size: 1.15rem;
     max-width: 30rem;
   }
 
   /* Överrubriken ovanför <h1> */
-  .hero-left p.undertitel {
+  .hero-text .hero-subtitle {
     font-size: 0.9rem;
   }
 
@@ -372,12 +371,12 @@ button:hover {
     margin: 0 4rem;
     gap: clamp(2rem, 16vw, 50rem);
   }
-  .how-it-works div {
+  .step-item {
     flex: initial;
   }
 
   /* Kartrutan på dator: byter från kvadrat (1:1) till liggande rektangel och max 48% av skärmhöjden så stegen syns utan scroll */
-  .karta {
+  .preview-map {
     aspect-ratio: 16 / 10;
     max-height: 48vh;
   }
@@ -386,7 +385,7 @@ button:hover {
 /* ================= STOR MONITOR (från 1600px och uppåt) ================= */
 @media (min-width: 1600px) {
   /* Större text på menylänken och alla knappar på riktigt stora skärmar */
-  #how-it-works,
+  .nav-link,
   button {
     font-size: 1.25rem;
   }
@@ -395,7 +394,7 @@ button:hover {
   button {
     padding: 0.8rem 1.6rem;
   }
-  header ul {
+  .nav-menu {
     gap: 2.5rem;
   }
   .header-buttons,
@@ -409,36 +408,36 @@ button:hover {
   }
 
   /* Större flytande huvudrubrik utan maxbredd på stora skärmar */
-  .hero-left h1 {
+  .hero-text h1 {
     font-size: clamp(4rem, 5vw, 8rem);
     max-width: none;
   }
 
   /* Större brödtext med extra luft ner mot knapparna */
-  .hero-left p {
+  .hero-text p {
     font-size: 1.5rem;
     max-width: 40rem;
     margin: 0 0 2.5rem 0;
   }
 
   /* Större överrubrik med lite mer luft ner mot <h1> */
-  .hero-left p.undertitel {
+  .hero-text .hero-subtitle {
     font-size: 1.1rem;
     margin: 0 0 1rem 0;
   }
 
   /* Större rubrik i förhandsvisningskortet */
-  .kort-topp {
+  .preview-card-header {
     font-size: 1.1rem;
   }
 
   /* Större etiketter (DISTANS, TEMPO, PULS) i statistiken */
-  .statistik p {
+  .preview-stats p {
     font-size: 0.9rem;
   }
 
   /* Större siffror (7,5 km osv.) i statistiken */
-  .statistik .varde {
+  .preview-stats .stat-value {
     font-size: 1.4rem;
   }
 
@@ -449,7 +448,7 @@ button:hover {
   }
 
   /* Större stegnummer (01, 02, 03) */
-  .how-it-works .steg-nummer {
+  .how-it-works .step-number {
     font-size: 1.1rem;
   }
 
