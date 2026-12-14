@@ -20,7 +20,7 @@
           <a class="nav-link" href="#"> Så fungerar det </a>
         </li>
         <li class="header-buttons">
-          <button class="btn-light">Logga in</button>
+          <button class="btn-light login-btn">Logga in</button>
           <button class="btn-dark">Registrera dig</button>
         </li>
       </ul>
@@ -38,7 +38,7 @@
             ställe. Se din utveckling – lopp för lopp.
           </p>
           <div class="hero-buttons">
-            <button class="btn-light">Logga in</button>
+            <button class="btn-light login-btn">Logga in</button>
             <button class="btn-dark">Registrera dig</button>
           </div>
         </div>
@@ -95,5 +95,24 @@
         </div>
       </section>
     </main>
+    <!-- Popup-fönster för inloggning -->
+    <div id="login-modal" class="modal-overlay">
+      <div class="modal-box">
+        <button id="close-login-modal" class="modal-close" aria-label="Stäng">
+          &times;
+        </button>
+        <h2>Logga in</h2>
+        <form class="modal-form">
+          <label for="login-email">E-post</label>
+          <input type="email" id="login-email" required />
+
+          <label for="login-password">Lösenord</label>
+          <input type="password" id="login-password" required />
+
+          <button type="submit" class="btn-dark">Logga in</button>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
   </body>
 </html>

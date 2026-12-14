@@ -254,6 +254,81 @@ button:hover {
   color: rgb(85, 85, 85);
   margin: 0;
 }
+/* ================= POPUP-FÖNSTER (MODAL) ================= */
+/* Mörk bakgrund som täcker hela skärmen (dold som standard) */
+.modal-overlay {
+  display: none; /* Dold tills JavaScript lägger till klassen .active */
+  position: fixed; /* Ligger fast över hela fönstret även om man skrollar */
+  inset: 0; /* Täcker hela skärmen (top, right, bottom, left = 0) */
+  background-color: rgba(0, 0, 0, 0.55); /* Halvgenomskinlig svart */
+  z-index: 200; /* Högre än header (100) så popupen hamnar överst */
+  justify-content: center; /* Centrerar rutan vågrätt */
+  align-items: center; /* Centrerar rutan lodrätt */
+  padding: 1rem; /* Luft till skärmkanterna på mobil */
+}
+
+/* Visar popupen när JavaScript lägger till klassen .active */
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Själva vita popup-rutan i mitten */
+.modal-box {
+  position: relative; /* Gör att kryss-knappen kan placeras i hörnet */
+  background-color: rgb(255, 255, 255);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 26rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h2 {
+  margin: 0 0 1.25rem 0;
+}
+
+/* Stäng-knappen (×) uppe i högra hörnet */
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: rgb(100, 100, 100);
+}
+
+.modal-close:hover {
+  box-shadow: none;
+  color: rgb(0, 0, 0);
+}
+
+/* Formuläret inuti popupen */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-form label {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.modal-form input {
+  padding: 0.65rem 0.75rem;
+  border: 2px solid rgb(205, 205, 205);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.modal-form button {
+  margin-top: 0.5rem;
+}
 /* ================= SURFPLATTA (från 768px och uppåt) ================= */
 @media (min-width: 768px) {
   /* Header: byter från kolumn till vågrät rad med logga till vänster och meny till höger */
