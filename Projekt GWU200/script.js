@@ -27,6 +27,7 @@ loginModal.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     loginModal.classList.remove("active");
+    registerModal.classList.remove("active");
   }
 });
 
@@ -35,4 +36,35 @@ loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   console.log("Försöker logga in...");
   loginModal.classList.remove("active");
+});
+// --- REGISTRERING ---
+const registerButtons = document.querySelectorAll(".register-btn");
+const registerModal = document.getElementById("register-modal");
+const closeRegisterModal = document.getElementById("close-register-modal");
+const registerForm = registerModal.querySelector(".modal-form");
+
+// Öppna registreringspopupen
+registerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    registerModal.classList.add("active");
+  });
+});
+
+// Stäng när man klickar på krysset (×)
+closeRegisterModal.addEventListener("click", () => {
+  registerModal.classList.remove("active");
+});
+
+// Stäng när man klickar utanför rutan
+registerModal.addEventListener("click", (event) => {
+  if (event.target === registerModal) {
+    registerModal.classList.remove("active");
+  }
+});
+
+// Hindra att sidan laddas om när man skickar formuläret
+registerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  console.log("Försöker registrera...");
+  registerModal.classList.remove("active");
 });
