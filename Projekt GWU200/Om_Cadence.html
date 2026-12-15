@@ -14,7 +14,7 @@
         <img src="Logga_till_Cadence.webp" alt="Cadence logo" />
         <p>Cadence</p>
       </a>
-      <!-- Meny: länk till "Så fungerar det" + knappar som ska öppna popup-fönster senare -->
+      <!-- Meny: länk till "Om Cadence" + knappar som ska öppna popup-fönster senare -->
       <ul class="nav-menu">
         <li>
           <a class="nav-link" href="Om_Cadence.html"> Om Cadence </a>
@@ -76,5 +76,59 @@
         <button class="btn-dark signup-btn">Skapa konto</button>
       </section>
     </main>
+    <!-- Popup-fönster för inloggning -->
+    <div id="login-modal" class="modal-overlay">
+      <div class="modal-box">
+        <button id="close-login-modal" class="modal-close" aria-label="Stäng">
+          &times;
+        </button>
+        <h2>Logga in</h2>
+        <form class="modal-form">
+          <label for="login-email">E-post</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="namn@exempel.se"
+            required
+          />
+          <label for="login-password">Lösenord</label>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Lösenord"
+            required
+          />
+          <button type="submit" class="btn-light">Logga in</button>
+        </form>
+      </div>
+    </div>
+    <!-- Popup-fönster för Registrering -->
+    <div id="signup-modal" class="modal-overlay">
+      <div class="modal-box">
+        <button id="close-signup-modal" class="modal-close" aria-label="Stäng">
+          &times;
+        </button>
+        <h2>Skapa konto</h2>
+        <form class="modal-form">
+          <label for="signup-email">E-post</label>
+          <input
+            type="email"
+            id="signup-email"
+            placeholder="namn@exempel.se"
+            required
+          />
+          <label for="signup-password">Lösenord</label>
+          <input
+            type="password"
+            id="signup-password"
+            placeholder="Minst 8 tecken"
+            minlength="8"
+            required
+          />
+          <button type="submit" class="btn-dark">Skapa konto</button>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
   </body>
 </html>
