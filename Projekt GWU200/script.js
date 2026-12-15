@@ -27,7 +27,7 @@ loginModal.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     loginModal.classList.remove("active");
-    registerModal.classList.remove("active");
+    signupModal.classList.remove("active");
   }
 });
 
@@ -38,33 +38,33 @@ loginForm.addEventListener("submit", (event) => {
   loginModal.classList.remove("active");
 });
 // --- REGISTRERING ---
-const registerButtons = document.querySelectorAll(".register-btn");
-const registerModal = document.getElementById("register-modal");
-const closeRegisterModal = document.getElementById("close-register-modal");
-const registerForm = registerModal.querySelector(".modal-form");
+const signupButtons = document.querySelectorAll(".signup-btn");
+const signupModal = document.getElementById("signup-modal");
+const closeRegisterModal = document.getElementById("close-signup-modal");
+const signupForm = signupModal.querySelector(".modal-form");
 
 // Öppna registreringspopupen
-registerButtons.forEach((button) => {
+signupButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    registerModal.classList.add("active");
+    signupModal.classList.add("active");
   });
 });
 
 // Stäng när man klickar på krysset (×)
 closeRegisterModal.addEventListener("click", () => {
-  registerModal.classList.remove("active");
+  signupModal.classList.remove("active");
 });
 
 // Stäng när man klickar utanför rutan
-registerModal.addEventListener("click", (event) => {
-  if (event.target === registerModal) {
-    registerModal.classList.remove("active");
+signupModal.addEventListener("click", (event) => {
+  if (event.target === signupModal) {
+    signupModal.classList.remove("active");
   }
 });
 
 // Hindra att sidan laddas om när man skickar formuläret
-registerForm.addEventListener("submit", (event) => {
+signupForm.addEventListener("submit", (event) => {
   event.preventDefault();
   console.log("Försöker registrera...");
-  registerModal.classList.remove("active");
+  signupModal.classList.remove("active");
 });

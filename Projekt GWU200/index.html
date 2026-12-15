@@ -17,11 +17,11 @@
       <!-- Meny: länk till "Så fungerar det" + knappar som ska öppna popup-fönster senare -->
       <ul class="nav-menu">
         <li>
-          <a class="nav-link" href="#"> Så fungerar det </a>
+          <a class="nav-link" href="Om_Cadence.html"> Om Cadence </a>
         </li>
         <li class="header-buttons">
           <button class="btn-light login-btn">Logga in</button>
-          <button class="btn-dark register-btn">Registrera dig</button>
+          <button class="btn-dark signup-btn">Skapa konto</button>
         </li>
       </ul>
     </header>
@@ -39,7 +39,7 @@
           </p>
           <div class="hero-buttons">
             <button class="btn-light login-btn">Logga in</button>
-            <button class="btn-dark register-btn">Registrera dig</button>
+            <button class="btn-dark signup-btn">Skapa konto</button>
           </div>
         </div>
         <!-- Högersidan: förhandsvisning av hur ett uppladdat lopp ser ut -->
@@ -81,7 +81,7 @@
         <div class="step-item">
           <p class="step-number">01</p>
           <h2>Skapa ditt konto</h2>
-          <p>Registrera dig eller logga in för att komma igång</p>
+          <p>Skapa konto eller logga in för att komma igång</p>
         </div>
         <div class="step-item">
           <p class="step-number">02</p>
@@ -122,33 +122,29 @@
       </div>
     </div>
     <!-- Popup-fönster för Registrering -->
-    <div id="register-modal" class="modal-overlay">
+    <div id="signup-modal" class="modal-overlay">
       <div class="modal-box">
-        <button
-          id="close-register-modal"
-          class="modal-close"
-          aria-label="Stäng"
-        >
+        <button id="close-signup-modal" class="modal-close" aria-label="Stäng">
           &times;
         </button>
-        <h2>Registrera dig</h2>
+        <h2>Skapa konto</h2>
         <form class="modal-form">
-          <label for="register-email">E-post</label>
+          <label for="signup-email">E-post</label>
           <input
             type="email"
-            id="register-email"
+            id="signup-email"
             placeholder="namn@exempel.se"
             required
           />
-          <label for="register-password">Lösenord</label>
+          <label for="signup-password">Lösenord</label>
           <input
             type="password"
-            id="register-password"
+            id="signup-password"
             placeholder="Minst 8 tecken"
             minlength="8"
             required
           />
-          <button type="submit" class="btn-dark">Registrera dig</button>
+          <button type="submit" class="btn-dark">Skapa konto</button>
         </form>
       </div>
     </div>
