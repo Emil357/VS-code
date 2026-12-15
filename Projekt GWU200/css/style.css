@@ -44,8 +44,9 @@ header {
   margin: 0;
   padding: 0;
 }
-/* Knapp-paketet i headern: håller ihop "Logga in" och "Registrera dig" så de flyttar ner tillsammans om skärmen blir smal */
-.header-buttons {
+/* Knapp-paketen i headern och hero-sektionen: centrerade på mobil med jämnt avstånd även om de staplas */
+.header-buttons,
+.hero-buttons {
   display: flex;
   justify-content: center; /* Centrerar knapparna vågrätt om de hamnar på egen rad */
   flex-wrap: wrap; /* Låter knapparna staplas centrerat på jättesmala skärmar */
@@ -68,7 +69,7 @@ header p {
   letter-spacing: -0.03em;
 }
 
-/* Länken "Så fungerar det" (valdes med # eftersom det är ett id) */
+/* Menylänken "Om Cadence" */
 .nav-link {
   font-size: 0.9rem;
   text-decoration: none;
@@ -107,15 +108,7 @@ button {
   border-color: rgb(255, 128, 43);
 }
 
-/* Knapparna i hero-sektionen: centrerade på mobil med jämnt avstånd även om de staplas */
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Gör alla knappar lätt genomskinliga när man håller muspekaren över dem */
+/* Lyfter knappen lätt och ändrar skuggan när man håller muspekaren över den */
 button:hover {
   transform: translateY(-2px);
   box-shadow: 3px 6px 20px rgba(0, 0, 0, 0.15);
@@ -188,12 +181,6 @@ button:hover {
   padding: 2rem 1rem; /* Luft runt innehållet i hero-sektionen */
 }
 
-/* Båda delarna i hero tar full bredd på mobil */
-.hero-text,
-.hero-preview {
-  width: 100%;
-}
-
 /* Centrerar rubrik, brödtext och knappar på mobil */
 .hero-text {
   text-align: center;
@@ -233,8 +220,9 @@ button:hover {
   margin: 0 1rem; /* Samma 1rem sidomarginal som .hero så linjen linjerar */
 }
 
-/* Stegnumren (01, 02, 03) */
-.how-it-works .step-number {
+/* Stegnumren (01, 02, 03) på både startsidan och Om Cadence-sidan */
+.how-it-works .step-number,
+.info-card .step-number {
   font-size: 0.9rem;
   font-weight: bold;
   color: rgb(151, 151, 151);
@@ -277,8 +265,7 @@ button:hover {
   position: relative; /* Gör att kryss-knappen kan placeras i hörnet */
   background-color: rgb(255, 255, 255);
   padding: 2rem;
-  border: 2px solid;
-  border-color: rgb(0, 0, 0);
+  border: 2px solid rgb(0, 0, 0);
   border-radius: 12px;
   width: 100%;
   max-width: 26rem;
@@ -410,14 +397,12 @@ button:hover {
   /* Vänstersidan i hero: tar 1 andel av bredden och vänsterjusterar texten igen */
   .hero-text {
     flex: 1;
-    width: auto;
     text-align: left;
   }
 
   /* Högersidan (kartkortet): får något större andel av bredden än textsidan (1,4 mot 1) */
   .hero-preview {
     flex: 1.4;
-    width: auto;
   }
 
   /* Vänsterjusterar knapparna i hero så de linjerar med rubriken */
@@ -582,14 +567,6 @@ button:hover {
   padding: 1.5rem;
 }
 
-/* Stegnumret (01, 02, 03) i ljusgrått ovanför kortets rubrik */
-.info-card .step-number {
-  font-size: 0.9rem;
-  font-weight: bold;
-  color: rgb(151, 151, 151);
-  margin: 0 0 0.4rem 0;
-}
-
 /* Rubriken inuti varje infokort */
 .info-card h2 {
   font-size: 1.25rem;
@@ -610,6 +587,7 @@ button:hover {
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
+  justify-content: center;
 }
 
 /* Gör så att tillbaka-länken ser ut som en knapp */
@@ -621,7 +599,36 @@ button:hover {
   font-size: 0.9rem;
 }
 /* ================= DASHBOARD (MINA LOPP) ================= */
-/* Rund grå profilcirkel uppe till höger i headern */
+/* Mobil-header på dashboarden: 3 kolumner (tom | logga i mitten | profil till höger) */
+.dashboard-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  row-gap: 0.75rem;
+}
+
+/* Lägger logga + "Cadence" i mittenkolumnen på rad 1 */
+.dashboard-header .logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+/* Lägger profilcirkeln längst till höger på rad 1 */
+.dashboard-header .profile-btn {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* Lägger "+ Ladda upp lopp" centrerad på rad 2 över hela bredden */
+.dashboard-header .upload-btn {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+}
+
+/* Rund grå profilcirkel i headern */
 .profile-btn {
   width: 2.75rem;
   height: 2.75rem;
@@ -636,12 +643,6 @@ button:hover {
 .dashboard {
   display: flex;
   flex-direction: column;
-}
-
-/* Sidopanelen med filter och lopplista */
-.sidebar {
-  padding: 0;
-  border-bottom: none;
 }
 
 /* Raden med filterknapparna (Alla, Löpning, Cykling, Simning) */
@@ -693,7 +694,6 @@ button:hover {
 /* Varje enskilt lopp-kort i listan */
 .race-item {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: center;
   text-align: left;
@@ -856,7 +856,6 @@ button:hover {
 .race-stats-row {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 1.25rem;
 }
 
@@ -897,8 +896,21 @@ button:hover {
   color: rgb(100, 100, 100);
 }
 
-/* På surfplatta och uppåt (från 768px): lägg statistiken och Mer data på en vågrät rad */
+/* På surfplatta och uppåt (från 768px): dashboard-headern på en rad samt statistiken + Mer data vågrätt */
 @media (min-width: 768px) {
+  /* Dashboard-headern på surfplatta/dator: tillbaka till en vågrät rad */
+  .dashboard-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  /* Skjuter både "+ Ladda upp lopp" och profilcirkeln längst ut till höger */
+  .dashboard-header .upload-btn {
+    margin-left: auto;
+  }
+
   .race-stats-row {
     flex-direction: row;
     justify-content: space-between;
@@ -926,16 +938,8 @@ button:hover {
   }
 
   .sidebar {
-    max-height: none;
-    border-bottom: none;
     border-right: 2px solid rgb(205, 205, 205);
     overflow-y: auto; /* Gör att vänsterspalten scrollar för sig */
-  }
-
-  /* Mer luft under filtermenyn på dator */
-  .filter-bar {
-    padding: 1.25rem;
-    margin-bottom: 1rem;
   }
 
   /* På dator visas alltid båda spalterna bredvid varandra och Tillbaka-knappen döljs */
