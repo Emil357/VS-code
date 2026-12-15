@@ -620,3 +620,336 @@ button:hover {
   border-radius: 8px;
   font-size: 0.9rem;
 }
+/* ================= DASHBOARD (MINA LOPP) ================= */
+/* Rund grå profilcirkel uppe till höger i headern */
+.profile-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  background-color: rgb(212, 212, 212);
+  border: 2px solid rgb(151, 151, 151);
+  box-shadow: none;
+}
+
+/* Grundlayout (mobil först): staplar vänster- och högerspalten ovanpå varandra */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidopanelen med filter och lopplista */
+.sidebar {
+  padding: 0;
+  border-bottom: none;
+}
+
+/* Raden med filterknapparna (Alla, Löpning, Cykling, Simning) */
+.filter-bar {
+  position: sticky;
+  top: 0; /* Klistras fast längst upp i .sidebar */
+  background-color: rgb(255, 255, 255);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid rgb(205, 205, 205);
+}
+
+.filter-btn {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid rgb(212, 212, 212);
+  border-radius: 8px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: none;
+}
+
+/* Markerar det filter som är aktivt just nu */
+.filter-btn.active {
+  border-color: rgb(0, 0, 0);
+  font-weight: bold;
+}
+
+/* Rubriken "DINA LOPP (3)" ovanför listan */
+.race-list-heading {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: rgb(110, 110, 110);
+  margin: 0 0 0.75rem 0;
+  padding: 0 1.25rem;
+}
+
+/* Listan med lopp */
+.race-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1.25rem 1.25rem;
+}
+
+/* Varje enskilt lopp-kort i listan */
+.race-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid rgb(212, 212, 212);
+  border-radius: 10px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: none;
+}
+
+.race-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.race-arrow {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: rgb(130, 130, 130);
+}
+
+/* Markerar det lopp som är valt just nu */
+.race-item.active {
+  border-color: rgb(0, 0, 0);
+  background-color: rgb(245, 245, 245);
+}
+
+.race-title {
+  font-size: 1rem;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+}
+
+.race-meta {
+  font-size: 0.85rem;
+  color: rgb(110, 110, 110);
+}
+
+/* Högerspalten: detaljer för det valda loppet (dold på mobil tills man klickar på ett lopp) */
+.race-details {
+  padding: 1.5rem;
+  display: none;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* På mobil: när .show-details läggs på .dashboard visas detaljvyn och listan döljs */
+.dashboard.show-details .sidebar {
+  display: none;
+}
+
+.dashboard.show-details .race-details {
+  display: flex;
+}
+
+/* Tillbaka-knappen på mobil */
+.back-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Översta raden med loppets namn och Redigera/Ta bort */
+.race-details-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.race-details-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.75rem;
+}
+
+.race-details-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgb(110, 110, 110);
+}
+
+.race-details-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Mindre sekundära knappar (Redigera, Ta bort, Mer data) */
+.edit-btn,
+.delete-btn,
+.more-data-btn {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid rgb(180, 180, 180);
+  box-shadow: none;
+}
+
+/* Streckad kant på "Ta bort"-knappen precis som i skissen */
+.delete-btn {
+  border-style: dashed;
+  border-color: rgb(255, 0, 0);
+}
+
+/* Den grå kartrutan */
+.race-map-box {
+  position: relative;
+  background-color: rgb(242, 242, 242);
+  border: 2px solid rgb(212, 212, 212);
+  border-radius: 10px;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.map-placeholder-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.35rem;
+  font-weight: bold;
+}
+
+.map-placeholder-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgb(110, 110, 110);
+}
+
+/* Zoom-knapparna (+ och -) uppe i högra hörnet av kartan */
+.map-zoom-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.zoom-btn {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.1rem;
+  border: 2px solid rgb(180, 180, 180);
+  border-radius: 6px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: none;
+}
+
+/* Statistikraden under kartan (mobil: snyggt 2x2-rutnät för de 4 värdena) */
+.race-stats-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.race-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.stat-label {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.75rem;
+  color: rgb(110, 110, 110);
+}
+
+.race-stats-grid .stat-value {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+/* Anteckningsrutan längst ner */
+.race-notes {
+  background-color: rgb(245, 245, 245);
+  border: 2px solid rgb(212, 212, 212);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.race-notes h2 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1rem;
+}
+
+.race-notes p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgb(100, 100, 100);
+}
+
+/* På surfplatta och uppåt (från 768px): lägg statistiken och Mer data på en vågrät rad */
+@media (min-width: 768px) {
+  .race-stats-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .race-stats-grid {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1.5rem;
+  }
+}
+
+/* På dator (från 1024px): två separata spalter med egen scroll */
+@media (min-width: 1024px) {
+  .dashboard {
+    display: grid;
+    grid-template-columns: 22rem 1fr;
+    height: calc(
+      100vh - 6.625rem
+    ); /* Exakt kvarvarande skärmhöjd under headern */
+  }
+
+  .sidebar {
+    max-height: none;
+    border-bottom: none;
+    border-right: 2px solid rgb(205, 205, 205);
+    overflow-y: auto; /* Gör att vänsterspalten scrollar för sig */
+  }
+
+  /* Mer luft under filtermenyn på dator */
+  .filter-bar {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  /* På dator visas alltid båda spalterna bredvid varandra och Tillbaka-knappen döljs */
+  .dashboard.show-details .sidebar {
+    display: block;
+  }
+
+  .race-details {
+    display: flex;
+    padding: 2rem;
+    overflow-y: auto; /* Gör att högerspalten scrollar för sig */
+  }
+
+  .back-btn {
+    display: none;
+  }
+}

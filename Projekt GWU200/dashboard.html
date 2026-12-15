@@ -26,50 +26,98 @@
       <aside class="sidebar">
         <div class="filter-bar">
           <button class="filter-btn active" data-sport="alla">Alla</button>
-          <button class="filter.btn" data-sport="lopning">Löpning</button>
-          <button class="filter.btn" data-sport="cykling">Cykling</button>
-          <button class="filter.btn" data-sport="simning">Simning</button>
+          <button class="filter-btn" data-sport="lopning">Löpning</button>
+          <button class="filter-btn" data-sport="cykling">Cykling</button>
+          <button class="filter-btn" data-sport="simning">Simning</button>
         </div>
         <!-- Lista med användarens lopp -->
+        <p class="race-list-heading">DINA LOPP (3)</p>
         <div class="race-list">
           <button class="race-item active" data-sport="lopning">
-            <span class="race-title">Lidingöloppet</span>
-            <span
-              class="race-meta"
-              30,0
-              km
-              &middot;
-              Löpning
-              &middot;
-              2026-09-25
-            ></span>
+            <span class="race-info">
+              <span class="race-title">Lidingöloppet</span>
+              <span class="race-meta">
+                30,0 km &middot; Löpning &middot; 2026-09-25
+              </span>
+            </span>
+            <span class="race-arrow">&rsaquo;</span>
           </button>
-          <button class="race-item active" data-sport="lopning">
-            <span class="race-title">Vansbrosimningen</span>
-            <span
-              class="race-meta"
-              3000
-              m
-              &middot;
-              Simning
-              &middot;
-              2026-07-10
-            ></span>
+          <button class="race-item" data-sport="simning">
+            <span class="race-info">
+              <span class="race-title">Vansbrosimningen</span>
+              <span class="race-meta">
+                3000 m &middot; Simning &middot; 2026-07-10
+              </span>
+            </span>
+            <span class="race-arrow">&rsaquo;</span>
           </button>
-          <button class="race-item active" data-sport="lopning">
-            <span class="race-title">Vätternrundan</span>
-            <span
-              class="race-meta"
-              315,0
-              km
-              &middot;
-              Cykling
-              &middot;
-              2026-06-18
-            ></span>
+          <button class="race-item" data-sport="cykling">
+            <span class="race-info">
+              <span class="race-title">Vätternrundan</span>
+              <span class="race-meta">
+                315,0 km &middot; Cykling &middot; 2026-06-18
+              </span>
+            </span>
+            <span class="race-arrow">&rsaquo;</span>
           </button>
         </div>
       </aside>
+      <!-- Högerspalten: detaljer för det valda loppet -->
+      <section class="race-details">
+        <button id="back-to-list" class="back-btn">&larr; Tillbaka</button>
+        <!-- Översta raden: loppets namn + Redigera/Ta bort -->
+        <div class="race-details-header">
+          <div>
+            <h1 id="detail-title">Lidingöloppet</h1>
+            <p id="detail-meta" class="race-details-meta">
+              2026-09-26 &middot; Löpning
+            </p>
+          </div>
+          <div class="race-details-actions">
+            <button class="btn-light edit-btn">Redigera</button>
+            <button class="btn-light delete-btn">Ta bort</button>
+          </div>
+        </div>
+
+        <!-- Kartrutan med + och - knappar -->
+        <div class="race-map-box">
+          <p class="map-placeholder-title">Karta över loppet</p>
+          <p class="map-placeholder-sub">Plats för din karta</p>
+          <div class="map-zoom-controls">
+            <button class="zoom-btn" aria-label="Zooma in">+</button>
+            <button class="zoom-btn" aria-label="Zooma ut">-</button>
+          </div>
+        </div>
+
+        <!-- Statistikraden + Mer data-knapp -->
+        <div class="race-stats-row">
+          <div class="race-stats-grid">
+            <div>
+              <p class="stat-label">DISTANS</p>
+              <p id="stat-distance" class="stat-value">30,0 km</p>
+            </div>
+            <div>
+              <p class="stat-label">TEMPO</p>
+              <p id="stat-pace" class="stat-value">4:55 min/km</p>
+            </div>
+            <div>
+              <p class="stat-label">HÖJDMETER</p>
+              <p id="stat-elevation" class="stat-value">420 m</p>
+            </div>
+            <div>
+              <p class="stat-label">PULS</p>
+              <p id="stat-hr" class="stat-value">162 slag/min</p>
+            </div>
+          </div>
+          <button class="btn-light more-data-btn">Mer data</button>
+        </div>
+
+        <!-- Anteckningsrutan längst ner -->
+        <div class="race-notes">
+          <h2>Information om loppet</h2>
+          <p id="detail-notes">Var skittufft men roligt!</p>
+        </div>
+      </section>
     </main>
   </body>
 </html>
