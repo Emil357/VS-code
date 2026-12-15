@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mina lopp – Cadence</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Sidhuvud: logga till vänster, ladda upp-knapp och profil till höger -->
+    <header>
+      <a class="logo" href="index.html">
+        <img src="Logga_till_Cadence.webp" alt="Cadence logo" />
+        <p>Cadence</p>
+      </a>
+
+      <div class="header-buttons">
+        <button class="btn-dark upload-btn">+ Ladda upp lopp</button>
+        <button class="profile-btn" aria-label="Profil"></button>
+      </div>
+    </header>
+
+    <!-- Här kommer resten av innehållet i Steg 2 & 3 -->
+    <main class="dashboard">
+      <!-- Vänsterspalten: filterknappar och lista över alla lopp -->
+      <aside class="sidebar">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-sport="alla">Alla</button>
+          <button class="filter.btn" data-sport="lopning">Löpning</button>
+          <button class="filter.btn" data-sport="cykling">Cykling</button>
+          <button class="filter.btn" data-sport="simning">Simning</button>
+        </div>
+        <!-- Lista med användarens lopp -->
+        <div class="race-list">
+          <button class="race-item active" data-sport="lopning">
+            <span class="race-title">Lidingöloppet</span>
+            <span
+              class="race-meta"
+              30,0
+              km
+              &middot;
+              Löpning
+              &middot;
+              2026-09-25
+            ></span>
+          </button>
+          <button class="race-item active" data-sport="lopning">
+            <span class="race-title">Vansbrosimningen</span>
+            <span
+              class="race-meta"
+              3000
+              m
+              &middot;
+              Simning
+              &middot;
+              2026-07-10
+            ></span>
+          </button>
+          <button class="race-item active" data-sport="lopning">
+            <span class="race-title">Vätternrundan</span>
+            <span
+              class="race-meta"
+              315,0
+              km
+              &middot;
+              Cykling
+              &middot;
+              2026-06-18
+            ></span>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
